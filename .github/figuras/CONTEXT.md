@@ -13,6 +13,6 @@
 
 | File | Description |
 |------|-------------|
-| [`boilerplate.txt`](boilerplate.txt) | Palavras que o timbre dos documentos da UFRPE repete: a parcela delas no OCR de uma figura é o sinal `boilerplate` de core/tools/pdf/pdf_relevance.py. Uma por linha. |
-| [`decorations.txt`](decorations.txt) | Looks (256-bit average hash, hex) of figures labelled decorative by bench/relevance_train.py. |
+| `boilerplate.txt` | Palavras que o timbre dos documentos da UFRPE repete: a parcela delas no OCR de uma figura é o sinal `boilerplate` de core/tools/pdf/pdf_relevance.py. Uma por linha. |
+| `decorations.txt` | Looks (256-bit average hash, hex) of figures labelled decorative by bench/relevance_train.py. |
 <!-- routing:end -->

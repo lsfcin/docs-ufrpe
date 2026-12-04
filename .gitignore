@@ -8,3 +8,9 @@ __pycache__/
 *.pyc
 # Estado local do vigia (data da última coleta completa)
 .vigia/
+
+# Generated interface stubs — local cache only
+**/*.pyi
+**/*.d.ts
+**/*.dart.api
+**/*.texif
