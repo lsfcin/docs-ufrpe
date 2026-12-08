@@ -1,16 +1,8 @@
 # normas
-> Resoluções do CONSU/CEPE e instruções normativas da UFRPE: atos gerais, com força de regra. Os atos federais que elas aplicam ficam em `federais/`.
+> Resoluções do CONSU/CEPE e instruções normativas da UFRPE (atos gerais). Atos federais ficam em `federais/`.
 
-**O que é uma norma.** Regra geral da UFRPE, válida para toda a instituição: uma resolução de um conselho superior ou uma instrução normativa. A norma estabelece o que vale; a [orientação](../orientacoes/CONTEXT.md) explica como aplicá-la; o [modelo](../modelos/CONTEXT.md) é o formulário que ela exige.
-
-**Como consultar.** Cada item da lista traz o nome do documento e o assunto. Os atos federais que essas normas aplicam estão em [federais](federais/CONTEXT.md).
-
-<details>
-<summary>Significado de CONSU, CEPE e IN</summary>
-
-CONSU é o Conselho Universitário e CEPE, o Conselho de Ensino, Pesquisa e Extensão: os dois conselhos que aprovam resoluções. IN é a instrução normativa, publicada pela Reitoria ou por uma comissão para detalhar a aplicação de uma resolução.
-
-</details>
+Regra geral válida para toda a UFRPE (CONSU, CEPE ou IN); a [orientação](../orientacoes/CONTEXT.md) explica como aplicar, o [modelo](../modelos/CONTEXT.md) traz o formulário e atos federais ficam em [federais](federais/CONTEXT.md).
+Definições de CONSU, CEPE e IN e guia de consulta: [`SPECS.md`](SPECS.md).
 
 <!-- routing:start -->
 ## Routing

@@ -1,15 +1,8 @@
 # federais
-> Atos federais aplicados pelas normas da UFRPE que o espelho ctresb/leis não tem — decretos, portarias, instruções normativas, resoluções e pareceres do CNE —, em texto integral; as leis ficam no espelho.
+> Atos federais aplicados pela UFRPE que faltam no espelho ctresb/leis (decretos, portarias, INs, resoluções, CNE); leis ficam no espelho.
 
-**O que fica aqui.** O texto integral dos atos federais aplicados pelas [normas da UFRPE](../CONTEXT.md) que o espelho público [ctresb/leis](https://github.com/ctresb/leis) não traz: decretos, portarias, instruções normativas e resoluções de órgãos federais. O parecer do Conselho Nacional de Educação (CNE) também fica aqui: homologado pelo ministro e publicado no Diário Oficial da União, ele vale como norma (Lei 9.131/1995, art. 2º). Uma lei, o espelho já traz por inteiro, então ela não ganha página aqui: vai na lista abaixo, com o link.
-
-**Como consultar.** Comece pela norma da UFRPE e recorra a esta seção quando ela citar um ato federal cuja fonte se queira ler.
-
-**Leis no espelho** (fixado no commit [c9f21b4](https://github.com/ctresb/leis/tree/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6), baixado em 13/10/2026):
-
-- [Lei 12.772/2012](https://github.com/ctresb/leis/blob/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6/federal/leis-ordinarias/2012/lei-12772-2012-12-28.md), o Plano de Carreiras do Magistério Federal, em texto compilado. Depois do espelho, a [Lei 15.367/2026](https://legis.senado.leg.br/norma/42966204) (art. 120) mudou o art. 12, § 5º (a comissão da Classe D, Titular, passa a ter no mínimo 75% de membros externos, nos termos de ato do Ministro da Educação) e o art. 14, § 3º, III (24 meses no último nível da classe anterior).
-- [Lei 15.141/2025](https://github.com/ctresb/leis/blob/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6/federal/leis-ordinarias/2025/lei-15141-2025-06-02.md), a reestruturação das carreiras, que renomeia as classes do Magistério Superior; texto original, sem compilar. A Lei 15.367/2026 (art. 121) só muda o art. 214, sem efeito no Magistério Superior. A correlação das classes: [tabela da PROGEPE](../../tabelas/correlacao-magisterio-superior-2025/correlacao-magisterio-superior-2025.md).
-- [Lei 14.965/2024](https://github.com/ctresb/leis/blob/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6/federal/leis-ordinarias/2024/lei-14965-2024-09-09.md), as normas gerais dos concursos públicos, que a PROGEPE publica.
+Comece pela [norma da UFRPE](../CONTEXT.md); parecer do CNE homologado no DOU vale como norma (Lei 9.131/1995, art. 2º) e entra em texto integral.
+Leis federais já cobertas pelo espelho `ctresb/leis` não ganham página aqui — links fixados por commit e alterações recentes em [`SPECS.md`](SPECS.md).
 
 <!-- routing:start -->
 ## Routing

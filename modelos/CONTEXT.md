@@ -1,9 +1,8 @@
 # modelos
 > Formulários e requerimentos oficiais em Markdown, tabelas preservadas; o original editável (.doc/.docx) fica no Drive, no mesmo caminho.
 
-**O que é um modelo.** Formulário ou requerimento oficial exigido por uma [norma](../normas/CONTEXT.md). A versão em Markdown preserva as tabelas e serve para consultar os campos; para preencher e entregar, use o arquivo original, acessível pelo botão no topo de cada modelo.
-
-**Como consultar.** A descrição de cada modelo indica o processo a que pertence e a etapa em que é usado.
+Formulário ou requerimento oficial exigido por uma [norma](../normas/CONTEXT.md); o Markdown serve para consultar os campos, e para preencher/entregar vale o original editável pelo botão no topo.
+A descrição de cada modelo indica o processo a que pertence e a etapa em que é usado.
 
 <!-- routing:start -->
 ## Routing

@@ -1,9 +1,8 @@
 # orientacoes
-> Ofícios-circulares, pareceres, notas, manuais e mapas de processo: dizem como aplicar a regra, não a criam. Cada um vale pelo que diz e por quem assina.
+> Ofícios, pareceres, notas, manuais e mapas: explicam como aplicar a regra sem criá-la; valem pelo texto e por quem assina.
 
-**O que é uma orientação.** Documento de um setor da UFRPE ou da AGU (Advocacia-Geral da União) que indica como aplicar uma norma: um ofício-circular, um parecer, uma nota, um manual de sistema ou um mapa de processo. A orientação não cria regra: interpreta a existente ou mostra o caminho para cumpri-la. Por isso a data e o signatário importam, e uma orientação mais recente pode alterar a leitura de uma anterior.
-
-**Como consultar.** Comece pela [norma](../normas/CONTEXT.md) que trata do assunto e recorra às orientações em dúvidas de aplicação: um prazo, um interstício, o passo a passo num sistema.
+Atos da UFRPE ou da AGU que interpretam uma [norma](../normas/CONTEXT.md) (prazos, interstícios, passo a passo em sistema); data e signatário importam, e orientação mais recente pode alterar a anterior.
+Comece pela norma do assunto e recorra às orientações para dúvidas operacionais de aplicação.
 
 <!-- routing:start -->
 ## Routing

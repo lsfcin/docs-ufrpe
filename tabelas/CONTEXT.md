@@ -1,9 +1,8 @@
 # tabelas
 > Tabelas da PROGEPE: vencimentos do Magistério Superior e correlação de classes. Cada uma vale para o período no nome.
 
-**O que é uma tabela.** Tabela publicada pela PROGEPE (Pró-Reitoria de Gestão de Pessoas): os vencimentos do Magistério Superior ou a correlação entre as classes da carreira antes e depois da reestruturação de 2025. Cada tabela vale para o período indicado no nome.
-
-**Como consultar.** A correlação indica a classe e o nível atuais correspondentes a uma posição anterior. Os vencimentos permitem conferir o valor devido após uma progressão.
+Tabelas publicadas pela PROGEPE (Pró-Reitoria de Gestão de Pessoas) com vencimentos do Magistério Superior ou correlação de classes antes e depois da reestruturação de 2025; cada uma vale para o período indicado no nome.
+A correlação indica classe e nível atuais; os vencimentos permitem conferir o valor devido após progressão.
 
 <!-- routing:start -->
 ## Routing
