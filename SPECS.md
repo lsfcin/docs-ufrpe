@@ -10,7 +10,7 @@
 ## Pastas, espelho federal e conversão
 
 - Uma pasta por tipo de documento (critérios na tabela de roteamento em `CONTEXT.md`). O `CONTEXT.md` de cada pasta é também a página dela no site: abre explicando a seção a quem chega, sem nota de mantenedor.
-- Nada que esteja no espelho [ctresb/leis](https://github.com/ctresb/leis) entra aqui (Lucas, 24/11/2026): uma lei federal não ganha documento, só uma linha com link fixado num commit em [`normas/federais/SPECS.md`](normas/federais/SPECS.md); o que o espelho não cobre (decreto, portaria, instrução normativa, resolução de órgão federal) entra em texto integral e fica fora do "N de M" do setor que o cita.
+- Nada que esteja no espelho [ctresb/leis](https://github.com/ctresb/leis) entra aqui (Lucas, 24/11/2026): uma lei federal não ganha documento, só uma linha com link fixado num commit em [§ Leis no espelho](#leis-no-espelho) (referenciada por [`normas/federais/CONTEXT.md`](normas/federais/CONTEXT.md)); o que o espelho não cobre (decreto, portaria, instrução normativa, resolução de órgão federal) entra em texto integral e fica fora do "N de M" do setor que o cita.
 - Um setor se converte de uma vez por [`converter.py`](.github/scripts/converter.py), só no workspace do mantenedor: PDF pelo `tools/pdf/pymupdf` com o perfil [`.github/figuras/`](.github/figuras/CONTEXT.md); `.doc`/`.docx` via Google Doc temporário lido de volta por `gdocs read`, mantendo tabelas em Markdown puro (célula mesclada vira célula vazia; o layout fica no original). Federal, planilha e falha vão para `.vigia/fila.tsv`.
 - O `description` gravado na conversão é rascunho (`Nome: resto (SETOR).`): [`descrever.py`](.github/scripts/descrever.py) reescreve um documento por chamada com o deepseek (codex de reserva) e a mesma checagem do `verificar.py`.
 
@@ -32,3 +32,11 @@
 
 - Os servidores UFRPE filtram o User-Agent do curl e não enviam o certificado intermediário: baixe por [`rede.py`](.github/scripts/rede.py), que envia UA de navegador e obtém o intermediário pela URL de AIA de cada servidor (no curl: `-A` de navegador e `--cacert`); nunca desligue a verificação TLS.
 - Pipeline do censo: [`fontes.tsv`](fontes.tsv) → [`vigiar.py`](.github/scripts/vigiar.py) → [`censo.tsv`](censo.tsv), triado por [`regras.py`](.github/scripts/regras.py).
+
+## Leis no espelho
+
+Leis federais já cobertas pelo espelho público [ctresb/leis](https://github.com/ctresb/leis) (fixado no commit [c9f21b4](https://github.com/ctresb/leis/tree/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6), baixado em 13/10/2026) não ganham página em `normas/federais/`:
+
+- [Lei 12.772/2012](https://github.com/ctresb/leis/blob/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6/federal/leis-ordinarias/2012/lei-12772-2012-12-28.md) (Plano de Carreiras do Magistério Federal, compilado). Depois do espelho, a [Lei 15.367/2026](https://legis.senado.leg.br/norma/42966204) (art. 120) alterou o art. 12, § 5º (comissão da Classe D, Titular, com no mínimo 75% de membros externos, nos termos de ato do MEC) e o art. 14, § 3º, III (24 meses no último nível da classe anterior).
+- [Lei 15.141/2025](https://github.com/ctresb/leis/blob/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6/federal/leis-ordinarias/2025/lei-15141-2025-06-02.md) (reestruturação das carreiras que renomeia as classes do Magistério Superior; texto original sem compilar). A Lei 15.367/2026 (art. 121) muda apenas o art. 214, sem efeito no Magistério Superior. Correlação das classes: [tabela da PROGEPE](tabelas/correlacao-magisterio-superior-2025/correlacao-magisterio-superior-2025.md).
+- [Lei 14.965/2024](https://github.com/ctresb/leis/blob/c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6/federal/leis-ordinarias/2024/lei-14965-2024-09-09.md) (normas gerais de concursos públicos, publicada pela PROGEPE).

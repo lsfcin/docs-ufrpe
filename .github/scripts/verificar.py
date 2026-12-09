@@ -189,7 +189,8 @@ def fora_da_rota(rel: Path) -> str | None:
     """Erro quando o CONTEXT.md da pasta não lista o documento: a página da pasta no site é essa tabela."""
     pasta = next(p for p in rel.parents if (RAIZ / p / 'CONTEXT.md').exists())
     alvo = rel.relative_to(pasta).as_posix()
-    if f']({alvo})' in (RAIZ / pasta / 'CONTEXT.md').read_text(encoding='utf-8'):
+    texto = (RAIZ / pasta / 'CONTEXT.md').read_text(encoding='utf-8')
+    if f']({alvo})' in texto or f'`{alvo}`' in texto:
         return None
     return f'{pasta / "CONTEXT.md"} não o lista, e a página da pasta no site também não: rode core/hooks/routing/context_synchronizer.py {pasta}'
 

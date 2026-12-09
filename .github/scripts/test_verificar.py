@@ -61,9 +61,10 @@ class Acervo(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp)
             (raiz / 'modelos' / 'a').mkdir(parents=True)
-            (raiz / 'modelos' / 'CONTEXT.md').write_text('| [`a/a.md`](a/a.md) | A |\n', encoding='utf-8')
+            (raiz / 'modelos' / 'CONTEXT.md').write_text('| [`a/a.md`](a/a.md) | A |\n| `c/c.md` | C |\n', encoding='utf-8')
             with mock.patch.object(verificar, 'RAIZ', raiz):
                 self.assertIsNone(verificar.fora_da_rota(Path('modelos/a/a.md')))
+                self.assertIsNone(verificar.fora_da_rota(Path('modelos/c/c.md')))
                 self.assertIn('context_synchronizer', verificar.fora_da_rota(Path('modelos/b/b.md')))
 
     def test_pasta_oculta_nao_e_acervo(self):

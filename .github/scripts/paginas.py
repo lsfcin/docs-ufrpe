@@ -28,7 +28,7 @@ URL_NUA = re.compile(r'(?<![(<\]"\'=])\bhttps?://[^\s<>()\[\]]+[^\s<>()\[\].,;:!
 TABELA = re.compile(r'<table>[\s\S]*?</table>')
 LINHA = re.compile(r'<tr>([\s\S]*?)</tr>')
 CELULA = re.compile(r'<t[dh][^>]*>([\s\S]*?)</t[dh]>')
-SO_LINK = re.compile(r'^\s*<a href="([^"]*)"[^>]*>([\s\S]*?)</a>\s*$')
+SO_LINK = re.compile(r'^\s*(?:<a href="([^"]*)"[^>]*>([\s\S]*?)</a>|<code>([^<]+)</code>)\s*$')
 SEM_TAG = re.compile(r'<[^>]+>')
 # Os .md que ganham página (main preenche): um link para outro .md, como o CONTEXT.md e o ISSUES.md da raiz, vai ao GitHub.
 PAGINAS: set[str] = set()
@@ -99,8 +99,8 @@ def rotulo(nome: str, desc: str) -> tuple[str, str]:
     return (m.group(1), m.group(2)[:1].upper() + m.group(2)[1:]) if m else (nome.split('/')[-1].removesuffix('.md'), desc)
 
 
-def tabela(t: str) -> str:
-    """Uma tabela cuja 1ª coluna é só link vira lista: nome legível à esquerda, descrição à direita."""
+def tabela(doc: str, t: str) -> str:
+    """Uma tabela cuja 1ª coluna é só link ou caminho em código vira lista: nome à esquerda, descrição à direita."""
     linhas = [CELULA.findall(r) for r in LINHA.findall(t)]
     cabeca, corpo = linhas[0], linhas[1:]
     links = [SO_LINK.match(c[0]) for c in corpo]
@@ -110,8 +110,9 @@ def tabela(t: str) -> str:
     pasta = bool(re.search('Subdirectory|Pasta', texto_de(cabeca[0])))
     itens = []
     for celulas, a in zip(corpo, links):
-        nome, desc = rotulo(texto_de(a.group(2)), texto_de(celulas[-1]))
-        itens.append(f'<tr><td class="acao"><a class="pill" href="{a.group(1)}">{esc(nome)}</a></td><td>{esc(desc)}</td></tr>')
+        alvo = texto_de(a.group(2)) if a.group(2) else html.unescape(a.group(3))
+        nome, desc = rotulo(alvo, texto_de(celulas[-1]))
+        itens.append(f'<tr><td class="acao"><a class="pill" {f"href=\"{a.group(1)}\"" if a.group(2) else religar(doc, alvo)}>{esc(nome)}</a></td><td>{esc(desc)}</td></tr>')
     return (f'<div class="tabela"><table class="entradas"><thead><tr><th>{"Pastas" if pasta else "Documentos"}</th>'
             f'<th>Descrição</th></tr></thead><tbody>{"".join(itens)}</tbody></table></div>')
 
@@ -124,7 +125,7 @@ def corpo_html(doc: str, md: str) -> str:
         md = re.sub(r'^(# .+\n)(?:>.*\n)+', r'\1', md, count=1, flags=re.M)
     feito = MD.render(md)
     feito = re.sub(r'<a href="([^"]*)"', lambda m: f'<a {religar(doc, m.group(1))}', feito)
-    feito = TABELA.sub(lambda m: tabela(m.group()), feito)
+    feito = TABELA.sub(lambda m: tabela(doc, m.group()), feito)
     feito = re.sub(r'<h2>([^<]+)</h2>', lambda m: f'<h2>{TRAD.get(m.group(1).strip(), m.group(1))}</h2>', feito)
     if (pasta := re.search(r'([\w-]+)/CONTEXT\.md$', doc)):
         feito = feito.replace(f'<h1>{pasta.group(1)}</h1>', f'<h1>{esc(nome_pasta(pasta.group(1)))}</h1>', 1)
